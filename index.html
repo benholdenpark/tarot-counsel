@@ -92,6 +92,9 @@ button,input,label,#pro,#play{touch-action:manipulation}
 #name::placeholder{color:#6f6a6c;opacity:.75}#name:focus::placeholder{color:transparent}#title #nm0{margin:6px 0 0;color:var(--coral);font-size:15px}
 
 #pcap{position:absolute;left:16px;top:16px;font:700 clamp(19px,3vw,26px)/1.4 "Gowun Batang",serif;color:#fff6ea;text-shadow:0 2px 12px #000}
+@media(max-width:560px){#menu #bl{display:none}}
+@media(max-width:340px){#chap{font-size:12.5px!important;padding:7px 7px!important}#mb{min-width:52px;padding:0 9px}#menu{margin-right:56px}}
+.sb{display:grid;place-items:center;color:var(--ink,#3a2c2c)}.sb .no,.sb.off .on{display:none}.sb.off .no{display:inline}#pro .sb{position:absolute;right:190px;top:12px;z-index:3;width:48px;height:48px;border:0;border-radius:12px;background:#fff7ef;color:#2c515c}
 #skip{position:absolute;right:12px;top:12px;z-index:3;min-height:48px;border:0;border-radius:12px;background:var(--coral);color:#fff;padding:0 18px;font-size:16px}#skip:hover{background:#b0374c}
 #plow{position:absolute;left:0;right:0;bottom:0;padding:0 12px max(14px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:26px}
 #pbox{position:relative;width:min(860px,100%);min-height:132px;text-align:left;background:var(--paper);border:0;border-radius:18px;padding:28px clamp(18px,3vw,32px) 24px;font-size:clamp(17px,2.2vw,20px);box-shadow:0 6px 0 #1c363e88;display:flex;align-items:flex-start}
@@ -123,9 +126,9 @@ legend,.lb{font-weight:700;padding:0;margin-bottom:8px;display:block}
 .sub:hover{border-color:var(--coral)}
 </style>
 <main id="home"><h1><small>마음을 읽는</small>타로 상담소</h1>
-<nav><button class="go" type="button" id="start">시작하기</button><button class="go" type="button" id="cont" disabled>이어서 하기</button><button class="go" type="button" id="ldb" hidden>저장한 곳 불러오기</button><button class="go" type="button" id="colb">모은 이야기</button><p id="nos" hidden>이 브라우저에서는 저장이 되지 않습니다. 사생활 보호 모드라면 일반 창에서 열어 주세요.</p><div class="hr"><button type="button" id="how">게임 방법</button><button type="button" id="crd">만든 사람</button><button type="button" id="hs">소리 끄기</button></div></nav><footer><b>제작 디오</b><span>ver. 1.0</span><span>© 2026 디오</span></footer></main>
+<nav><button class="go" type="button" id="start">시작하기</button><button class="go" type="button" id="cont" disabled>이어서 하기</button><button class="go" type="button" id="ldb" hidden>저장한 곳 불러오기</button><button class="go" type="button" id="colb">모은 이야기</button><p id="nos" hidden>이 브라우저에서는 저장이 되지 않습니다. 사생활 보호 모드라면 일반 창에서 열어 주세요.</p><div class="hr"><button type="button" id="how">게임 방법</button><button type="button" id="crd">만든 사람</button><button type="button" id="hs">소리 끄기</button></div></nav><footer><b>제작 디오</b><span>ver. 1.1</span><span>© 2026 디오</span></footer></main>
 <main id="eps" hidden><div><h1>어느 이야기를 펼칠까요?</h1><p>서로 다른 78장이 매번 새로 섞이고, 뽑은 카드가 손님의 이야기를 엽니다.</p><button type="button" id="repro"><b>프롤로그</b><strong>잘 맞히는 사람</strong></button><ol id="epl"></ol><div class="eb"><button class="go" type="button" id="tohome">처음 화면</button><button class="go" type="button" id="chg">상담사 바꾸기</button></div></div></main>
-<main id="pro" hidden><div id="pbg" aria-hidden="true"></div><div id="pman" aria-hidden="true"></div><div id="prop"></div><div id="pcv"></div><div id="pwhen" hidden><b></b></div><div id="pcap"></div><button type="button" id="skip">프롤로그 건너뛰기</button><p id="psr" class="vh" aria-live="polite"></p>
+<main id="pro" hidden><div id="pbg" aria-hidden="true"></div><div id="pman" aria-hidden="true"></div><div id="prop"></div><div id="pcv"></div><div id="pwhen" hidden><b></b></div><div id="pcap"></div><button type="button" id="skip">프롤로그 건너뛰기</button><button class="sb" type="button" aria-label="소리 끄기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><p id="psr" class="vh" aria-live="polite"></p>
 <div id="plow"><div id="popts"></div><button type="button" id="pbox"><b id="pwho" hidden></b><span id="ptxt"></span></button></div></main>
 <main id="title" hidden><form id="setup" autocomplete="off">
 <b class="ep">상담소의 새 주인</b><h1>당신은 어떤 상담사인가요?</h1>
@@ -207,7 +210,7 @@ legend,.lb{font-weight:700;padding:0;margin-bottom:8px;display:block}
 </style>
 <section id="play" hidden>
 <div id="man" class="off"></div><div id="table"></div>
-<div id="hud"><div id="chap"></div><nav id="menu"><button id="bl" type="button">기록</button></nav></div>
+<div id="hud"><div id="chap"></div><nav id="menu"><button id="bl" type="button">기록</button><button class="sb" type="button" aria-label="소리 끄기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="no" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button></nav></div>
 <div id="ep" aria-hidden="true"></div><div id="cards"></div><div id="sc" aria-label="상담 상태"></div><div id="toast" role="status"></div>
 <div id="low"><div id="opts" role="group" aria-label="선택지"></div>
 <button id="box" type="button"><img id="face" alt="" hidden><span id="who"></span><span id="txt" aria-hidden="true"></span><i id="next"></i></button></div>
@@ -1565,11 +1568,18 @@ function audio(){if(ac||!snd)return;try{ac=new(window.AudioContext||webkitAudioC
  const b=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.7+(Math.random()*2-1)*.3;d[i]=l}
  const s=ac.createBufferSource(),f=ac.createBiquadFilter();wet=ac.createGain();s.buffer=b;s.loop=true;f.type='bandpass';f.frequency.value=900;f.Q.value=.4;wet.gain.value=.04;s.connect(f).connect(wet).connect(master);s.start();
  const ch=[[220,261.6,329.6,493.9],[174.6,220,261.6,392],[196,246.9,293.7,440],[164.8,196,246.9,392]];let i=0;
- mt=setInterval(()=>{if(document.hidden)return;const c=ch[Math.floor(i/8)%4],q=[0,1,2,3,2,1,2,1][i%8];note(c[q],.055,1.9);i++},520)}catch{ac=null}}
+ ac.resume().catch(()=>{});born=performance.now();mt=setInterval(()=>{if(document.hidden)return;const c=ch[Math.floor(i/8)%4],q=[0,1,2,3,2,1,2,1][i%8];note(c[q],.055,1.9);i++},520)}catch{ac=null}}
 let wet;
 function note(f,v,l){if(!ac||!snd)return;const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+l);o.connect(g).connect(master);o.start();o.stop(t0+l)}
 const chime=()=>[659,880,1319].forEach((f,i)=>setTimeout(note,i*110,f,.1,1.4));
-function setSnd(v){snd=v;if(v)audio();if(master)master.gain.value=v?.5:0;$('bs').textContent=v?'소리 끄기':'소리 켜기';$('bs').setAttribute('aria-label',v?'소리 끄기':'소리 켜기');$('hs').textContent=v?'소리 끄기':'소리 켜기'}
+/* 다른 앱에 다녀오면 휴대폰이 소리를 끊는다. 돌아와 처음 누르는 순간 소리 장치를 새로 만든다 */
+let born=0,stale=false,woke=-1e4;
+/* 소리가 끊긴 채 스피커를 누르면 끄지 않고 되살리기만 한다 */
+const flip=()=>setSnd(!snd||performance.now()-woke<700);
+function wake(){if(!ac||!snd||document.hidden)return;if(!stale){if(ac.state==='running')return;if(performance.now()-born<1500){ac.resume().catch(()=>{});return}}
+ const o=ac,w=wet&&wet.gain.value;stale=false;woke=performance.now();clearInterval(mt);ac=null;try{o.close().catch(()=>{})}catch{}audio();if(ac&&w!=null)wet.gain.value=w}
+['touchend','click','keydown'].forEach(e=>addEventListener(e,wake,true));
+function setSnd(v){snd=v;if(v){audio();wake()}if(master)master.gain.value=v?.5:0;const t=v?'소리 끄기':'소리 켜기';for(const id of['bs','hs'])$(id).textContent=t;document.querySelectorAll('.sb').forEach(x=>{x.classList.toggle('off',!v);x.setAttribute('aria-label',t);x.title=t})}
 
 /* ───────── 프롤로그: 잘 맞히는 사람 ─────────
  줄 첫 글자: - 지문 / ! 검은 화면에 크게 / g 손님 / v 낯선 사람 / o 묵 선생 / m 나
@@ -1908,7 +1918,7 @@ addEventListener('resize',()=>{if($('play').hidden&&IMG.bg.titlem){curBg=null;se
 $('box').onclick=next;$('play').addEventListener('click',e=>{if(!e.target.closest('button'))next()});
 $('opts').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.o)};
 $('cards').onclick=e=>{const b=e.target.closest('button');if(!b||!$('ov').hidden)return;const x=drawn[+b.dataset.i];over(`<div id="rev"><div>${card(x.c)}</div><div><small>${x.pos}</small><h2>${CARDS[x.c].name}</h2>${lore(x.c)}<div class="row"><button class="main" type="button" id="cl">닫기</button></div></div></div>`,'#cl');$('ov').onclick=e=>{if(e.target.id==='cl'||e.target.id==='ov')close()}};
-$('bl').onclick=openLog;$('bs').onclick=()=>setSnd(!snd);$('bh').onclick=home;
+$('bl').onclick=openLog;$('bs').onclick=flip;$('bh').onclick=home;
 /* 메뉴. 저장 칸은 셋이고, 자동 저장과 따로 둔다 */
 const menu=()=>{$('mm').hidden=false;$('ms').hidden=true;$('mn').hidden=false;$('mn').scrollTop=0;$('mld').disabled=!(seen.sv||[]).some(Boolean);$('mgo').focus({preventScroll:true})},shut=()=>{$('mn').hidden=true;if(!$('play').hidden)$('mb').focus({preventScroll:true})};
 const sub=h=>{$('mm').hidden=true;$('ms').hidden=false;$('ms').innerHTML=h;$('mn').hidden=false;$('mn').scrollTop=0;$('ms').querySelector('button:enabled')?.focus({preventScroll:true})};
@@ -1925,13 +1935,14 @@ const info=h=>{sub(h+'<button class="main" type="button" id="no">닫기</button>
 $('how').onclick=()=>info(`<h2>게임 방법</h2><ol><li>화면을 누르면 대사가 다음으로 넘어갑니다.</li><li>카드 뒷면이 펼쳐지면 마음이 가는 한 장을 고르세요. 뽑은 카드에 따라 손님의 이야기가 달라집니다.</li><li>해석과 대답을 고르세요. 듣기 좋은 말이 늘 좋은 상담은 아닙니다.</li><li>신뢰, 통찰, 경계가 답에 따라 오르내리고, 점수와 결말은 마지막에 나옵니다.</li><li>오른쪽 위 메뉴에서 저장하고 불러올 수 있습니다.</li></ol>`);
 $('crd').onclick=()=>info(`<h2>만든 사람</h2><dl class="cr"><dt>기획, 제작</dt><dd>디오</dd><dt>글, 프로그램</dt><dd>디오, Claude와 함께</dd><dt>인물, 배경 그림</dt><dd>디오, Gemini로 제작</dd><dt>카드 그림</dt><dd>라이더 웨이트 타로 (파멜라 콜먼 스미스)</dd></dl><p>게임 속 인물과 이야기는 모두 지어낸 것이며, 실제 상담을 대신하지 않습니다.</p>`);
 $('name').oninput=()=>{if($('name').value.trim())$('nm0').hidden=true};
-$('hs').onclick=()=>setSnd(!snd);
+$('hs').onclick=flip;
 $('mb').onclick=menu;$('mgo').onclick=shut;$('msv').onclick=()=>slots('s');$('mld').onclick=()=>slots('l');$('ldb').onclick=()=>slots('l');$('mlg').onclick=()=>{$('mn').hidden=true;openLog()};
 $('mre').onclick=()=>sure('처음부터 다시 할까요?','지금까지 진행한 내용은 사라집니다. 남겨 두려면 먼저 저장해 주세요.','처음부터 다시',()=>{close();S=fresh(S.g,S.name);begin()});
 $('mep').onclick=()=>{home();episodes()};$('mn').onclick=e=>{if(e.target.id==='mn')shut()};
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('mn').hidden)shut();else if(!$('mb').hidden&&getComputedStyle($('mb')).display!=='none')menu()});
 addEventListener('keydown',e=>{if($('play').hidden||!$('ov').hidden||!$('mn').hidden)return;if((e.key===' '||e.key==='Enter')&&!e.target.closest?.('button')){e.preventDefault();next()}else if(/^[1-4]$/.test(e.key))$('opts').children[e.key-1]?.click()});
-document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden){stale=true;ac.suspend().catch(()=>{})}else ac.resume().catch(()=>{})});
+document.querySelectorAll('.sb').forEach(x=>x.onclick=flip);
 function adopt(d){if(d.seen)seen=d.seen;seen.c=seen.c||[];seen.e=(seen.e||[]).filter(k=>ENDS[k]);if(typeof seen.pro!=='object')delete seen.pro;if(seen.sv)seen.sv=seen.sv.map(v=>v&&okS(v.s)?v:null);S=okS(d.s)?d.s:null;if(S){build();S.pos=Math.min(S.pos,list.length-1)}const w=seen.me||S;if(w){$(w.g==='f'?'gf':'gm').checked=true}}
 const d0=load();adopt(d0);last=JSON.stringify({s:S,seen});T0=d0.t||(S||seen.me?1:0);if(d0.s||seen.me);
 else try{const o=JSON.parse(localStorage.getItem('tarot-vn-2'))?.s;if(o){$(o.g==='f'?'gf':'gm').checked=true}}catch{}
